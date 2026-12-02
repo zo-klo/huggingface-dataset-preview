@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Hugging Face Dataset Preview",
+  "description": "See dataset documentation and metadata on hover or keyboard focus.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage"],
+  "host_permissions": ["https://huggingface.co/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://huggingface.co/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_title": "Dataset Preview", "default_popup": "popup.html" }
+}

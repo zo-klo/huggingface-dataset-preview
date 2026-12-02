@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset Preview</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <div class="label">HUGGING FACE COMPANION</div>
+  <h1>Dataset Preview</h1>
+  <p>See what a dataset contains before opening it.</p>
+  <label class="toggle"><input type="checkbox" id="enabled" checked> Enable hover previews</label>
+  <p class="help">Hover over a dataset link for a moment, or focus it with Tab. Press Escape to dismiss.</p>
+  <button id="clear" type="button">Clear cached previews</button>
+  <p id="status" role="status">Public documentation only. No API key needed.</p>
+  <a href="https://huggingface.co/datasets" target="_blank" rel="noreferrer">Browse Hugging Face datasets ↗</a>
+</main>
+<script src="popup.js"></script>
+</html>
