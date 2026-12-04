@@ -13,10 +13,23 @@
     if (!readme) return '';
     const body = readme.replace(/^\uFEFF/, '').replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, '')
       .replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
-    const candidates = body.split(/\r?\n\s*\r?\n/).map(part => part.split(/\r?\n/)
-      .filter(line => !/^\s*(?:#|\||>|!\[|<|\[!|\[\[|[-*]\s|\d+\.\s)/.test(line)).join(' '))
-      .map(clean).filter(text => text.length >= 65 && !/^(?:\[?more information needed|todo|citation|@\w+\{)/i.test(text));
-    const selected = candidates[0] || '';
+    const sections = body.split(/^[ \t]{0,3}#{1,6}[ \t]+(.+)$/m);
+    let selected = '', bestRank = -2;
+    for (let index = 0; index < sections.length; index += 2) {
+      const heading = index === 0 ? '' : clean(sections[index - 1]);
+      let rank = 0;
+      if (/\b(?:description|overview|summary|about(?: the)? dataset|what(?:'s| is) (?:included|inside)|dataset contents)\b/i.test(heading)) rank = 2;
+      else if (/\b(?:use cases|intended uses?|applications|purpose)\b/i.test(heading)) rank = 1;
+      else if (/\b(?:specifications?|technical specs|installation|setup|requirements|citation|license|changelog)\b/i.test(heading)) rank = -1;
+      if (rank <= bestRank) continue;
+      const paragraph = sections[index].split(/\r?\n[ \t]*\r?\n/).map(part => part.split(/\r?\n/)
+        .filter(line => !/^\s*(?:#|\||>|!\[|<|\[!|\[\[|[-*]\s|\d+\.\s)/.test(line)).join(' '))
+        .map(clean).find(text => text.length >= 65 && !/^(?:\[?more information needed|todo|citation|@\w+\{)/i.test(text));
+      if (paragraph) {
+        selected = paragraph;
+        bestRank = rank;
+      }
+    }
     if (selected.length <= 650) return selected;
     return selected.slice(0, 647).replace(/\s+\S*$/, '') + '…';
   }

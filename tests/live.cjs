@@ -9,12 +9,12 @@ const assert = require('node:assert/strict');
 (async () => {
   let listener; const storage = {};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../background.js'),'utf8'), {
-    HFPreview: require('../preview.js'), importScripts(){}, fetch, AbortSignal, TextDecoder, URL,
+    HFPreview: require('../preview.js'), importScripts(){}, fetch, AbortSignal, TextDecoder, URL, URLSearchParams,
     chrome:{storage:{local:{async get(k){return k===null ? {...storage} : {[k]:storage[k]};},async set(v){Object.assign(storage,v);},async remove(keys){for(const k of keys)delete storage[k];}}},runtime:{onMessage:{addListener(fn){listener=fn;}}}}
   });
   const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
   try {
-    const page=await browser.newPage({viewport:{width:1400,height:1000}});
+    const page=await browser.newPage({viewport:{width:1280,height:800}});
     await page.exposeFunction('requestPreview', message=>new Promise(resolve=>listener(message,{url:'https://huggingface.co/datasets'},resolve)));
     await page.goto('https://huggingface.co/datasets?search=TinyStories',{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>{

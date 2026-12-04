@@ -1,7 +1,7 @@
 {
   "name": "huggingface-dataset-preview",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.6",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "test:browser": "node tests/browser.cjs",

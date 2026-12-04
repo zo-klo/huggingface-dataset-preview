@@ -10,7 +10,7 @@ A personal Chrome extension that previews a dataset's public documentation when 
 4. Open or reload <https://huggingface.co/datasets>.
 5. Hover over a dataset for a moment, or use **Tab** to focus its link.
 
-Move the pointer into the preview to keep reading. Press **Escape** to close it. Clicking the original link still opens the dataset. The toolbar popup lets you disable previews or clear the cache. After changing the extension's files, click **Reload** on its extension card, then reload the Hugging Face tab.
+Move the pointer into the preview to keep reading. With the keyboard, wait for the preview to appear, then press **Tab** to focus it. Use **Up/Down** or **Page Up/Page Down** to scroll. Keep tabbing to continue through results, or press **Escape** to close the preview and return to its dataset link. Clicking the original link still opens the dataset. The toolbar popup lets you disable previews or clear the cache. After changing the extension's files, click **Reload** on its extension card, then reload the Hugging Face tab.
 
 Chrome 116 or later is required. Current Chrome is recommended. No remote GitHub repository has been created; this folder is its own local Git repository.
 
@@ -21,7 +21,7 @@ Chrome 116 or later is required. Current Chrome is recommended. No remote GitHub
 - Publisher-provided tags, when available.
 - Explicit missing-documentation and request-error messages.
 
-**These are documentation excerpts, not AI summaries or verified assessments of dataset quality.** The excerpt selects the first substantial prose paragraph after removing front matter, headings, badges, code blocks, and formatting. It can select introductory text rather than the best subject description on complex cards. Publisher tags may be absent or unhelpful. It does not infer subject keywords from a dataset name.
+The extension shows an excerpt from the publisher's documentation. Within the first 300 KB of the README, it prefers prose under headings such as Dataset Description, Overview, or Use Cases. Otherwise it uses an early prose paragraph, with sections like Specifications and Installation given lower priority. Publisher tags appear when available.
 
 The preview works on dataset links throughout Hugging Face, including dynamically inserted search results. Legacy single-name repositories are supported. The extension leaves links that already have native interest previews alone. It does not authenticate to gated/private datasets and does not inspect or download dataset records.
 
